@@ -2,459 +2,438 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>J Venue — Where Luxury Meets Comfort</title>
-<meta name="description" content="J Venue ikom">
-<link rel="stylesheet" href="style.css">
-   <link rel="icon" type="image/png" href="picture/a14.jpg"
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d2b">
+
+  <title>J Venue Ikom — Where Luxury Meets Comfort</title>
+  <meta name="description" content="Stay, dine and celebrate at J Venue Hotel in Ikom, Cross River State. Explore our rooms, facilities and restaurant, or book via WhatsApp.">
+
+  <link rel="icon" type="image/jpeg" href="picture/a14.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+
+  <script>document.documentElement.classList.add("js");</script>
 </head>
+
 <body>
-<!-- ================= NAVIGATION ================= -->
-<header class="site-header" id="siteHeader">
-  <nav class="navbar">
-    <a href="#home" class="nav-logo">J Venue</a>
+  <header id="hd">
+    <nav aria-label="Main navigation">
+      <a href="#home" class="logo" aria-label="J Venue home">J Venue</a>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+      <button id="tog" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+        <i></i><i></i><i></i>
+      </button>
 
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home" class="nav-link active-link">Home</a></li>
-      <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#rooms" class="nav-link">Rooms &amp; Suites</a></li>
-      <li><a href="#restaurant" class="nav-link">Restaurant</a></li>
-      <li><a href="#facilities" class="nav-link">Facilities</a></li>
-      <li><a href="#gallery" class="nav-link">Gallery</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-      <li><a href="#booking" class="nav-link nav-cta">Book a Room</a></li>
-    </ul>
-  </nav>
-</header>
+      <ul id="links">
+        <li><a href="#home" class="on">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#restaurant">Restaurant</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#booking" class="cta">Book a Room</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<!-- ================= HERO ================= -->
-<section class="hero" id="home">
-  <div class="hero-media">
-    <img src="picture/a10.jpg" alt="J Venue hotel exterior at dusk with illuminated pool" class="hero-img">
-    <div class="hero-overlay"></div>
-  </div>
-
-  <div class="hero-content">
-    <div class="marquee-wrap" aria-hidden="false">
-      <div class="marquee-track">
-        <span class="marquee-item">J-VENUE IKOM</span>
-        <span class="marquee-item">J-VENUE IKOM</span>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-media" data-l="J Venue Ikom">
+        <img src="picture/a10.jpg" alt="J Venue Hotel exterior at dusk">
       </div>
-    </div>
 
-    <p class="hero-tagline">Where Luxury Meets Comfort</p>
+      <div class="hero-in">
+        <p class="hero-kicker">WELCOME TO J VENUE IKOM</p>
 
-    <div class="hero-actions">
-      <a href="#booking" class="btn btn-primary">Book a Room</a>
-      <a href="#about" class="btn btn-outline">Explore Our Hotel</a>
-    </div>
-  </div>
-
-  <a href="#about" class="scroll-cue" aria-label="Scroll to next section"><span></span></a>
-</section>
-
-<!-- ================= ABOUT ================= -->
-<section class="about" id="about">
-  <div class="section-inner about-grid reveal">
-    <div class="about-image">
-      <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80" alt="Elegant hotel lobby interior at J Venue">
-      <div class="about-image-frame"></div>
-    </div>
-    <div class="about-copy">
-      <h2>A Hotel Built Around You</h2>
-      <p>J Venue is a modern retreat where thoughtful design meets genuine hospitality. Every corner of the hotel — from our quiet corridors to our sunlit lounges — is arranged around one idea: that comfort should never feel like an afterthought.</p>
-      <p>Our team looks after the details so you don't have to. Freshly pressed linens, warm welcomes, and a quality of service that stays consistent whether you're here for one night or a full season — that's the standard we hold ourselves to.</p>
-      <div class="about-stats">
-        <div class="stat">
-          <span class="stat-number">36+</span>
-          <span class="stat-label">Rooms &amp; Suites</span>
-        </div>
-        <div class="stat">
-          <span class="stat-number">24/7</span>
-          <span class="stat-label">Guest Support</span>
-        </div>
-        <div class="stat">
-          <span class="stat-number">2</span>
-          <span class="stat-label">Years of Hospitality</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ROOMS & SUITES ================= -->
-<section class="rooms" id="rooms">
-  <div class="section-inner">
-    <div class="section-heading reveal">
-      <h2>Rooms &amp; Suites</h2>
-      <p>Four ways to stay, each shaped around a different kind of comfort.</p>
-    </div>
-
-    <div class="room-grid">
-
-      <article class="room-card reveal">
-        <div class="room-img">
-          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80" alt="Standard Room at J Venue">
-        </div>
-        <div class="room-body">
-          <div class="room-title-row">
-            <h3>Standard Room</h3>
-            <span class="room-price">120,0000<small>/night</small></span>
+        <div class="mq" aria-label="J Venue Ikom">
+          <div>
+            <span>J VENUE IKOM</span>
+            <span aria-hidden="true">J VENUE IKOM</span>
           </div>
-          <p>A bright, well-appointed room for guests who want comfort without excess.</p>
-          <ul class="room-features">
-            <li>Queen bed</li>
-            <li>Free Wi-Fi</li>
-            <li>City view</li>
-          </ul>
-          <a href="#booking" class="btn btn-ghost">Book Now</a>
         </div>
-      </article>
 
-      <article class="room-card reveal">
-        <div class="room-img">
-          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Deluxe Room at J Venue">
+        <p class="tag">Where luxury meets comfort.</p>
+
+        <div class="acts">
+          <a href="#booking" class="btn">Book Your Stay</a>
+          <a href="#about" class="btn out">Explore the Hotel</a>
         </div>
-        <div class="room-body">
-          <div class="room-title-row">
-            <h3>Deluxe Room</h3>
-            <span class="room-price">185,0000<small>/night</small></span>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to discover">
+        <span></span> Discover J Venue
+      </a>
+    </section>
+
+    <section id="about">
+      <div class="wrap ag reveal">
+        <div class="aimg" data-l="Hotel lobby">
+          <img src="picture/a13.jpg" alt="Elegant interior at J Venue Hotel">
+        </div>
+
+        <div class="about-copy">
+          <span class="eyebrow">A PLACE TO FEEL AT HOME</span>
+          <h2>A Hotel Built Around You</h2>
+          <p>
+            J Venue is a modern retreat where thoughtful design meets genuine
+            hospitality. From quiet corridors to welcoming lounges, every
+            detail is shaped around one idea: comfort should never feel like
+            an afterthought.
+          </p>
+          <p>
+            Our team takes care of the details, from fresh linens to a warm
+            welcome, whether you are staying for one night or a little longer.
+          </p>
+
+          <div class="stats">
+            <div><b>36+</b><small>Rooms &amp; Suites</small></div>
+            <div><b>24/7</b><small>Guest Support</small></div>
+            <div><b>2+</b><small>Years of Hospitality</small></div>
           </div>
-          <p>Extra space and a private balcony, ideal for a longer, unhurried stay.</p>
-          <ul class="room-features">
-            <li>King bed</li>
-            <li>Private balcony</li>
-            <li>Mini bar</li>
-          </ul>
-          <a href="#booking" class="btn btn-ghost">Book Now</a>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="room-card reveal">
-        <div class="room-img">
-          <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=900&q=80" alt="Executive Suite at J Venue">
+    <section id="rooms" class="alt">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="eyebrow">REST WELL, STAY YOUR WAY</span>
+          <h2>Rooms &amp; Suites</h2>
+          <p>Four thoughtful room options, each designed around a different kind of comfort.</p>
         </div>
-        <div class="room-body">
-          <div class="room-title-row">
-            <h3>Executive Suite</h3>
-            <span class="room-price">260,000<small>/night</small></span>
+
+        <div class="rg">
+          <article class="room reveal" data-id="executive" data-name="Executive Suite" data-price="71,950">
+            <div class="im" data-l="Executive Suite">
+              <img src="picture/a30.jpg" alt="Executive Suite at J Venue">
+            </div>
+            <div class="rb">
+              <div class="rt">
+                <h3>Executive Suite</h3>
+                <span class="price">₦71,950<small>/ night</small></span>
+              </div>
+              <p>A bright, well-appointed suite for guests who want comfort without excess.</p>
+              <ul class="feat">
+                <li>Queen bed</li><li>Free Wi-Fi</li><li>City view</li>
+              </ul>
+              <a href="#booking" class="btn ghost" data-pick="executive">Book this room</a>
+            </div>
+          </article>
+
+          <article class="room reveal" data-id="pleasure" data-name="Diamond Pleasure" data-price="55,950">
+            <div class="im" data-l="Diamond Pleasure">
+              <img src="picture/a31.jpg" alt="Diamond Pleasure room at J Venue">
+            </div>
+            <div class="rb">
+              <div class="rt">
+                <h3>Diamond Pleasure</h3>
+                <span class="price">₦55,950<small>/ night</small></span>
+              </div>
+              <p>A spacious room with premium furnishings and thoughtful extras.</p>
+              <ul class="feat">
+                <li>King bed</li><li>Private balcony</li><li>Mini bar</li>
+              </ul>
+              <a href="#booking" class="btn ghost" data-pick="pleasure">Book this room</a>
+            </div>
+          </article>
+
+          <article class="room reveal" data-id="lifestyle" data-name="Diamond Lifestyle Room" data-price="51,950">
+            <div class="im" data-l="Diamond Lifestyle Room">
+              <img src="picture/a25.jpg" alt="Diamond Lifestyle Room at J Venue">
+            </div>
+            <div class="rb">
+              <div class="rt">
+                <h3>Diamond Lifestyle Room</h3>
+                <span class="price">₦51,950<small>/ night</small></span>
+              </div>
+              <p>A separate living area and workspace, ideal for travelling professionals.</p>
+              <ul class="feat">
+                <li>Living area</li><li>Work desk</li><li>Rain shower</li>
+              </ul>
+              <a href="#booking" class="btn ghost" data-pick="lifestyle">Book this room</a>
+            </div>
+          </article>
+
+          <article class="room reveal" data-id="orange" data-name="Orange Premium Room" data-price="26,950">
+            <div class="im" data-l="Orange Premium Room">
+              <img src="picture/a12.jpg" alt="Orange Premium Room at J Venue">
+            </div>
+            <div class="rb">
+              <div class="rt">
+                <h3>Orange Premium Room</h3>
+                <span class="price">₦26,950<small>/ night</small></span>
+              </div>
+              <p>A comfortable, well-priced room with the essentials for a restful stay.</p>
+              <ul class="feat">
+                <li>Comfortable bed</li><li>Free Wi-Fi</li>
+              </ul>
+              <a href="#booking" class="btn ghost" data-pick="orange">Book this room</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="facilities" class="dark">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="eyebrow">THOUGHTFUL EXTRAS</span>
+          <h2>Everything You Need</h2>
+          <p>Enjoy the convenience of essential services and spaces, all in one place.</p>
+        </div>
+
+        <div class="fg">
+          <article class="fc reveal"><span aria-hidden="true">⌁</span><h3>Free Wi-Fi</h3><p>Stay connected throughout the hotel.</p></article>
+          <article class="fc reveal"><span aria-hidden="true">◉</span><h3>Swimming Pool</h3><p>Take a refreshing dip in our outdoor pool.</p></article>
+          <article class="fc reveal"><span aria-hidden="true">♨</span><h3>Restaurant</h3><p>Enjoy local and international dishes on site.</p></article>
+          <article class="fc reveal"><span aria-hidden="true">◇</span><h3>Events &amp; Conferences</h3><p>Flexible space for meetings and celebrations.</p></article>
+          <article class="fc reveal"><span aria-hidden="true">◷</span><h3>24/7 Reception</h3><p>Our front desk team is here around the clock.</p></article>
+          <article class="fc reveal"><span aria-hidden="true">▱</span><h3>Room Service</h3><p>Enjoy convenient in-room dining.</p></article>
+          <article class="fc reveal"><span aria-hidden="true">⌂</span><h3>Secure Parking</h3><p>On-site parking for our guests.</p></article>
+          <article class="fc reveal"><span aria-hidden="true">✧</span><h3>Laundry Service</h3><p>Laundry and pressing handled with care.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="restaurant">
+      <div class="wrap rs reveal">
+        <div>
+          <span class="eyebrow">GOOD FOOD, GOOD COMPANY</span>
+          <h2>Dining at J Venue</h2>
+          <p>
+            Our restaurant brings together local ingredients and international
+            inspiration in a relaxed setting. Join us for breakfast, lunch,
+            dinner or a late-night bite.
+          </p>
+          <a href="#" class="btn" data-wa="Hello J Venue, I would like to see your restaurant menu.">Ask for the Menu</a>
+        </div>
+
+        <div class="rim">
+          <img class="m" src="picture/a29.jpg" alt="Meal served at J Venue restaurant">
+          <img class="s" src="picture/a35.jpg" alt="A drink served at J Venue">
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="alt">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="eyebrow">A CLOSER LOOK</span>
+          <h2>Explore J Venue</h2>
+          <p>Discover the spaces and people that make up your stay.</p>
+        </div>
+
+        <div class="gg">
+          <button class="gi reveal" type="button" data-c="Hotel Exterior">
+            <img src="picture/a39%20(3).jpg" alt="J Venue hotel exterior">
+          </button>
+          <button class="gi reveal" type="button" data-c="Reception">
+            <img src="picture/a8.jpg" alt="J Venue reception area">
+          </button>
+          <button class="gi reveal" type="button" data-c="Guest Room">
+            <img src="picture/a37.jpg" alt="J Venue guest room">
+          </button>
+          <button class="gi reveal" type="button" data-c="Suite">
+            <img src="picture/a30.jpg" alt="J Venue suite">
+          </button>
+          <button class="gi reveal" type="button" data-c="Restaurant">
+            <img src="picture/a29.jpg" alt="J Venue restaurant">
+          </button>
+          <button class="gi reveal" type="button" data-c="Mini-bar">
+            <img src="picture/a35.jpg" alt="J Venue mini-bar">
+          </button>
+          <button class="gi reveal" type="button" data-c="Our Hospitality Team">
+            <img src="picture/staff.jpg" alt="Two members of the J Venue hospitality team">
+          </button>
+          <button class="gi reveal" type="button" data-c="Hotel Surroundings">
+            <img src="picture/a38.jpg" alt="J Venue surroundings">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div id="lb" role="dialog" aria-modal="true" aria-label="Gallery image">
+      <button id="lbx" type="button" aria-label="Close image">&times;</button>
+      <img src="" alt="" id="lbi">
+      <p id="lbc"></p>
+    </div>
+
+    <section id="booking" class="dark">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="eyebrow">YOUR STAY STARTS HERE</span>
+          <h2>Reserve Your Stay</h2>
+          <p>Send us your details and continue your booking with our team on WhatsApp.</p>
+        </div>
+
+        <form class="bk reveal" id="bf">
+          <div class="fr">
+            <div class="fgp">
+              <label for="ci">Check-in date</label>
+              <input type="date" id="ci" required>
+            </div>
+            <div class="fgp">
+              <label for="co">Check-out date</label>
+              <input type="date" id="co" required>
+            </div>
           </div>
-          <p>A separate living area and workspace, built for travelling professionals.</p>
-          <ul class="room-features">
-            <li>Living area</li>
-            <li>Work desk</li>
-            <li>Rain shower</li>
-          </ul>
-          <a href="#booking" class="btn btn-ghost">Book Now</a>
-        </div>
-      </article>
 
-      <article class="room-card reveal">
-        <div class="room-img">
-          <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=900&q=80" alt="Presidential Suite at J Venue">
-        </div>
-        <div class="room-body">
-          <div class="room-title-row">
-            <h3>Presidential Suite</h3>
-            <span class="room-price">450,000<small>/night</small></span>
+          <div class="fr">
+            <div class="fgp">
+              <label for="gu">Number of guests</label>
+              <select id="gu">
+                <option>1 Guest</option>
+                <option selected>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4+ Guests</option>
+              </select>
+            </div>
+            <div class="fgp">
+              <label for="rt">Room type</label>
+              <select id="rt" required></select>
+            </div>
           </div>
-          <p>Our most spacious suite, with a private terrace and dedicated butler service.</p>
-          <ul class="room-features">
-            <li>Private terrace</li>
-            <li>Butler service</li>
-          </ul>
-          <a href="#booking" class="btn btn-ghost">Book Now</a>
+
+          <div class="fr">
+            <div class="fgp">
+              <label for="nm">Full name</label>
+              <input type="text" id="nm" autocomplete="name" placeholder="Your full name" required>
+            </div>
+            <div class="fgp">
+              <label for="ph">Phone number</label>
+              <input type="tel" id="ph" autocomplete="tel" placeholder="+234 801 234 5678" required>
+            </div>
+          </div>
+
+          <div class="fgp">
+            <label for="em">Email address</label>
+            <input type="email" id="em" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+
+          <button class="btn block" type="submit">Continue on WhatsApp</button>
+          <p class="note" id="bn" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="eyebrow">GUEST EXPERIENCES</span>
+          <h2>What Our Guests Say</h2>
         </div>
-      </article>
 
-    </div>
-  </div>
-</section>
-
-<!-- ================= FACILITIES ================= -->
-<section class="facilities" id="facilities">
-  <div class="section-inner">
-    <div class="section-heading reveal light">
-      <h2>Hotel Facilities</h2>
-      <p>Everything you need for a stay that feels effortless.</p>
-    </div>
-
-    <div class="facility-grid">
-      <div class="facility-card reveal">
-        <span class="facility-icon" aria-hidden="true">📶</span>
-        <h3>Free Wi-Fi</h3>
-        <p>Fast, reliable internet throughout the hotel, at no extra cost.</p>
-      </div>
-      <div class="facility-card reveal">
-        <span class="facility-icon" aria-hidden="true">🏊</span>
-        <h3>Swimming Pool</h3>
-        <p>A heated outdoor pool open from early morning until late evening.</p>
-      </div>
-      <div class="facility-card reveal">
-        <span class="facility-icon" aria-hidden="true">🍽️</span>
-        <h3>Restaurant</h3>
-        <p>On-site dining featuring local and international dishes.</p>
-      </div>
-      <div class="facility-card reveal">
-        <span class="facility-icon" aria-hidden="true">🏛️</span>
-        <h3>Conference &amp; Event Hall</h3>
-        <p>Flexible event spaces for meetings, weddings, and celebrations.</p>
-      </div>
-      <div class="facility-card reveal">
-        <span class="facility-icon" aria-hidden="true">🛎️</span>
-        <h3>24/7 Reception</h3>
-        <p>Our front desk team is on hand around the clock, every day.</p>
-      </div>
-      <div class="facility-card reveal">
-        <span class="facility-icon" aria-hidden="true">🧾</span>
-        <h3>Room Service</h3>
-        <p>In-room dining available at any hour, delivered promptly.</p>
-      </div>
-      <div class="facility-card reveal">
-        <span class="facility-icon" aria-hidden="true">🚗</span>
-        <h3>Secure Parking</h3>
-        <p>Monitored on-site parking reserved exclusively for guests.</p>
-      </div>
-      <div class="facility-card reveal">
-        <span class="facility-icon" aria-hidden="true">🧺</span>
-        <h3>Laundry Service</h3>
-        <p>Same-day laundry and pressing, handled with care.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= RESTAURANT ================= -->
-<section class="restaurant" id="restaurant">
-  <div class="section-inner restaurant-grid reveal">
-    <div class="restaurant-copy">
-      <h2>Dining at J Venue</h2>
-      <p>Our restaurant brings together local produce and international technique, served in a room designed to feel unhurried. Breakfast, lunch, dinner, and a late-night menu are all part of the experience — along with a curated wine and cocktail list.</p>
-      <a href="#" class="btn btn-primary">View Restaurant</a>
-    </div>
-    <div class="restaurant-images">
-      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Fine dining plate at J Venue restaurant" class="restaurant-img-main">
-      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=500&q=80" alt="Cocktail served at the J Venue bar" class="restaurant-img-small">
-    </div>
-  </div>
-</section>
-
-<!-- ================= GALLERY ================= -->
-<section class="gallery" id="gallery">
-  <div class="section-inner">
-    <div class="section-heading reveal">
-      <h2>Gallery</h2>
-      <p>A closer look at the spaces that make up J Venue.</p>
-    </div>
-
-    <div class="gallery-grid">
-      <button class="gallery-item reveal" data-caption="Hotel Exterior">
-        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80" alt="J Venue hotel exterior">
-      </button>
-      <button class="gallery-item reveal" data-caption="Reception">
-        <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=700&q=80" alt="J Venue reception area">
-      </button>
-      <button class="gallery-item reveal" data-caption="Guest Room">
-        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80" alt="J Venue guest room">
-      </button>
-      <button class="gallery-item reveal" data-caption="Suite">
-        <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=80" alt="J Venue suite">
-      </button>
-      <button class="gallery-item reveal" data-caption="Restaurant">
-        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="J Venue restaurant">
-      </button>
-      <button class="gallery-item reveal" data-caption="Swimming Pool">
-        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=700&q=80" alt="J Venue swimming pool">
-      </button>
-      <button class="gallery-item reveal" data-caption="Event Hall">
-        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80" alt="J Venue event hall">
-      </button>
-      <button class="gallery-item reveal" data-caption="Hotel Surroundings">
-        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=80" alt="J Venue surroundings">
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
-  <img src="" alt="" id="lightboxImg">
-  <p class="lightbox-caption" id="lightboxCaption"></p>
-</div>
-
-<!-- ================= BOOKING ================= -->
-<section class="booking" id="booking">
-  <div class="section-inner">
-    <div class="section-heading reveal light">
-      <h2>Reserve Your Stay</h2>
-      <p>Fill in your details and our team will confirm your booking shortly.</p>
-    </div>
-
-    <form class="booking-form reveal" id="bookingForm">
-      <div class="form-row">
-        <div class="form-group">
-          <label for="checkin">Check-in Date</label>
-          <input type="date" id="checkin" name="checkin" required>
-        </div>
-        <div class="form-group">
-          <label for="checkout">Check-out Date</label>
-          <input type="date" id="checkout" name="checkout" required>
+        <div class="tg">
+          <article class="tc reveal">
+            <div class="st" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“The staff made us feel welcome from the moment we checked in. The whole stay felt personal.”</p>
+            <b>— Amara O.</b>
+          </article>
+          <article class="tc reveal">
+            <div class="st" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“Our room was comfortable and peaceful. The team was helpful throughout our visit.”</p>
+            <b>— David C.</b>
+          </article>
+          <article class="tc reveal">
+            <div class="st" aria-label="4 out of 5 stars">★★★★☆</div>
+            <p>“The restaurant was a highlight, and the hotel was a convenient place to stay in Ikom.”</p>
+            <b>— Sofia M.</b>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="guests">Number of Guests</label>
-          <select id="guests" name="guests" required>
-            <option value="1">1 Guest</option>
-            <option value="2" selected>2 Guests</option>
-            <option value="3">3 Guests</option>
-            <option value="4">4+ Guests</option>
-          </select>
+    <section id="contact" class="alt">
+      <div class="wrap cg">
+        <div class="contact-info reveal">
+          <span class="eyebrow">WE’RE HERE TO HELP</span>
+          <h2>Get in Touch</h2>
+
+          <p class="cl"><strong>Address</strong><br>No. 3 Dr. Benson Road, opposite Ikom Main Market, Cross River State, Nigeria.</p>
+          <p class="cl"><strong>Phone</strong><br><a href="tel:+2348139026300">+234 813 902 6300</a></p>
+          <p class="cl"><strong>Email</strong><br><a href="mailto:JvenueHostelsIkom@gmail.com">JvenueHostelsIkom@gmail.com</a></p>
+
+          <div class="soc" aria-label="Social media">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="https://www.facebook.com/search/top?q=J+Venue+Ikom" aria-label="Facebook">FB</a>
+            <a href="https://www.tiktok.com/search?q=J+Venue+Ikom" aria-label="TikTok">TT</a>
+          </div>
+
+          <iframe
+            title="Map showing J Venue in Ikom"
+            src="https://www.google.com/maps?q=J+Venue+Ikom+Cross+River+State+Nigeria&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
         </div>
-        <div class="form-group">
-          <label for="roomType">Room Type</label>
-          <select id="roomType" name="roomType" required>
-            <option value="standard">Standard Room</option>
-            <option value="deluxe">Deluxe Room</option>
-            <option value="executive">Executive Suite</option>
-            <option value="presidential">Presidential Suite</option>
-          </select>
+
+        <form class="cf reveal" id="cf">
+          <h3>Send us a message</h3>
+          <p class="form-intro">We’ll be happy to hear from you.</p>
+
+          <div class="fgp">
+            <label for="cn">Name</label>
+            <input type="text" id="cn" autocomplete="name" required>
+          </div>
+          <div class="fgp">
+            <label for="ce">Email</label>
+            <input type="email" id="ce" autocomplete="email" required>
+          </div>
+          <div class="fgp">
+            <label for="cm">Message</label>
+            <textarea id="cm" rows="5" required></textarea>
+          </div>
+
+          <button class="btn block" type="submit">Send via WhatsApp</button>
+          <p class="note" id="cn2" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap fgd">
+      <div>
+        <a href="#home" class="fl">J Venue</a>
+        <p class="footer-about">A modern hotel built on comfort, hospitality and thoughtful attention to detail.</p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="#about">About</a>
+        <a href="#rooms">Rooms &amp; Suites</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <p>No. 3 Dr. Benson Road, Ikom, Cross River State, Nigeria.</p>
+        <a href="tel:+2348139026300">+234 813 902 6300</a>
+        <a href="mailto:JvenueHostelsIkom@gmail.com">JvenueHostelsIkom@gmail.com</a>
+      </div>
+
+      <div>
+        <h4>Follow Us</h4>
+        <div class="soc">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="https://www.facebook.com/search/top?q=J+Venue+Ikom" aria-label="Facebook">FB</a>
+          <a href="https://www.tiktok.com/search?q=J+Venue+Ikom" aria-label="TikTok">TT</a>
         </div>
       </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="guestName">Full Name</label>
-          <input type="text" id="guestName" name="guestName" placeholder="Your full name" required>
-        </div>
-        <div class="form-group">
-          <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" name="phone" placeholder="+1 (___) ___-____" required>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" placeholder="you@example.com" required>
-      </div>
-
-      <button type="submit" class="btn btn-primary btn-block">Book Now</button>
-      <p class="form-note" id="formNote" role="status"></p>
-    </form>
-  </div>
-</section>
-
-<!-- ================= TESTIMONIALS ================= -->
-<section class="testimonials" id="testimonials">
-  <div class="section-inner">
-    <div class="section-heading reveal">
-      <h2>What Our Guests Say</h2>
     </div>
 
-    <div class="testimonial-grid">
-      <div class="testimonial-card reveal">
-        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p>"The staff remembered our preferences from the moment we checked in. Small touches like that made the whole stay feel personal."</p>
-        <span class="testimonial-name">— Amara Okafor</span>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p>"Our suite was spotless and quiet, and the rooftop view at sunset alone was worth the trip."</p>
-        <span class="testimonial-name">— David Chen</span>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
-        <p>"Breakfast at the restaurant was a highlight every single morning. Great coffee, better company."</p>
-        <span class="testimonial-name">— Sofia Marín</span>
-      </div>
+    <div class="cp">
+      <p>&copy; <span id="yr"></span> J Venue Hotel. All rights reserved.</p>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- ================= CONTACT ================= -->
-<section class="contact" id="contact">
-  <div class="section-inner contact-grid">
-    <div class="contact-info reveal">
-      <h2>Get in Touch</h2>
-      <p class="contact-line"><strong>Address:</strong> 14 Marina Crescent, Victoria Island, Lagos</p>
-      <p class="contact-line"><strong>Phone:</strong> <a href="tel:+2340123456789">+234 012 345 6789</a></p>
-      <p class="contact-line"><strong>Email:</strong> <a href="mailto:reservations@jvenue.com">reservations@jvenue.com</a></p>
-
-      <div class="social-icons" aria-label="Social media links">
-        <a href="#" aria-label="J Venue on Instagram">IG</a>
-        <a href="#" aria-label="J Venue on Facebook">FB</a>
-        <a href="#" aria-label="J Venue on X">X</a>
-      </div>
-
-      <div class="map-embed">
-        <iframe title="J Venue location map" src="https://www.google.com/maps?q=Victoria%20Island%2C%20Lagos&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
-
-    <form class="contact-form reveal" id="contactForm">
-      <div class="form-group">
-        <label for="cName">Name</label>
-        <input type="text" id="cName" name="cName" required>
-      </div>
-      <div class="form-group">
-        <label for="cEmail">Email</label>
-        <input type="email" id="cEmail" name="cEmail" required>
-      </div>
-      <div class="form-group">
-        <label for="cMessage">Message</label>
-        <textarea id="cMessage" name="cMessage" rows="5" required></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-      <p class="form-note" id="contactFormNote" role="status"></p>
-    </form>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-  <div class="section-inner footer-grid">
-    <div class="footer-brand">
-      <span class="footer-logo">J Venue</span>
-      <p>A modern hotel built on comfort, hospitality, and quiet attention to detail.</p>
-    </div>
-
-    <div class="footer-links">
-      <h4>Quick Links</h4>
-      <a href="#about">About</a>
-      <a href="#rooms">Rooms &amp; Suites</a>
-      <a href="#facilities">Facilities</a>
-      <a href="#gallery">Gallery</a>
-    </div>
-
-    <div class="footer-contact">
-      <h4>Contact</h4>
-      <p>14 Marina Crescent, Victoria Island, Lagos</p>
-      <p>+234 012 345 6789</p>
-      <p>reservations@jvenue.com</p>
-    </div>
-
-    <div class="footer-social">
-      <h4>Follow Us</h4>
-      <div class="social-icons">
-        <a href="#" aria-label="J Venue on Instagram">IG</a>
-        <a href="#" aria-label="J Venue on Facebook">FB</a>
-        <a href="#" aria-label="J Venue on X">X</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; <span id="year"></span> J Venue Hotel. All rights reserved.</p>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
+```
