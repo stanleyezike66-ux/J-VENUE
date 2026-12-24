@@ -1,13 +1,11 @@
 :root {
-  html.xmas {
-  --deep: #12402d;
-  --deep2: #1b573c;
-  --copper: #a96d3e;
+  --deep: #102d2b;
+  --deep2: #193a36;
   --ivory: #fbf8f1;
   --sand: #f1ede3;
   --gold: #d2a85d;
   --gold2: #f0d9a6;
-  
+  --copper: #a96d3e;
   --text: #202b29;
   --muted: #68736e;
   --white: #fff;
