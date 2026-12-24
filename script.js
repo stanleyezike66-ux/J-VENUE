@@ -1,290 +1,168 @@
-
 (() => {
   "use strict";
 
-  // Confirm that this is the hotel's correct WhatsApp number.
-  // Use country code and number without the leading zero or "+".
+  // Hotel WhatsApp number: country code first, no "+" or leading zero
   const WA_NUMBER = "2348139026300";
 
   const $ = id => document.getElementById(id);
-  const $$ = selector => document.querySelectorAll(selector);
+  const $$ = selector => [...document.querySelectorAll(selector)];
+  const on = (element, type, handler) => element && element.addEventListener(type, handler);
+  const openWhatsApp = lines =>
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
 
-  const openWhatsApp = message => {
-    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+  /* Header, footer year and mobile menu */
+  const header = $("hd"), toggle = $("tog"), links = $("links");
+  $("yr").textContent = new Date().getFullYear();
+
+  const styleHeader = () => header.classList.toggle("sc", window.scrollY > 40);
+  window.addEventListener("scroll", styleHeader, { passive: true });
+  styleHeader();
+
+  const setMenu = open => {
+    links.classList.toggle("open", open);
+    toggle.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   };
+  on(toggle, "click", () => setMenu(!links.classList.contains("open")));
+  $$("#links a").forEach(link => on(link, "click", () => setMenu(false)));
 
-  // Current year
-  const year = $("yr");
-  if (year) year.textContent = new Date().getFullYear();
-
-  // Header scroll style
-  const header = $("hd");
-  const updateHeader = () => {
-    if (header) header.classList.toggle("sc", window.scrollY > 40);
-  };
-
-  window.addEventListener("scroll", updateHeader, { passive: true });
-  updateHeader();
-
-  // Mobile navigation
-  const toggle = $("tog");
-  const links = $("links");
-
-  const closeMenu = () => {
-    if (!toggle || !links) return;
-    links.classList.remove("open");
-    toggle.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open menu");
-  };
-
-  if (toggle && links) {
-    toggle.addEventListener("click", () => {
-      const isOpen = links.classList.toggle("open");
-      toggle.classList.toggle("open", isOpen);
-      toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-    });
-
-    links.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeMenu();
-    });
-  }
-
-  // Highlight the navigation link for the section in view
-  if ("IntersectionObserver" in window && links) {
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-
-        const sectionId = entry.target.id;
-        links.querySelectorAll("a[href^='#']").forEach(link => {
-          link.classList.toggle(
-            "on",
-            link.getAttribute("href") === `#${sectionId}`
-          );
-        });
-      });
-    }, {
-      rootMargin: "-42% 0px -50% 0px"
-    });
-
-    document.querySelectorAll("main section[id]").forEach(section => {
-      sectionObserver.observe(section);
-    });
-  }
-
-  // Reveal elements as they enter the viewport
+  /* Scroll effects */
   if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        observer.unobserve(entry.target);
+    const current = new IntersectionObserver(entries => {
+      entries.filter(e => e.isIntersecting).forEach(e => {
+        $$("#links a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === `#${e.target.id}`));
       });
-    }, {
-      threshold: 0.12
-    });
+    }, { rootMargin: "-42% 0px -50% 0px" });
+    $$("main section[id]").forEach(section => current.observe(section));
 
-    $$(".reveal").forEach(element => revealObserver.observe(element));
+    const reveal = new IntersectionObserver(entries => {
+      entries.filter(e => e.isIntersecting).forEach(e => {
+        e.target.classList.add("in");
+        reveal.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    $$(".reveal").forEach(element => reveal.observe(element));
   } else {
-    $$(".reveal").forEach(element => element.classList.add("in"));
     document.documentElement.classList.remove("js");
   }
 
-  // Replace missing images with labelled placeholders
-  const handleImageError = image => {
-    if (image.dataset.optional !== undefined) {
-      image.hidden = true;
-      return;
-    }
-
+  /* Missing pictures show a labelled box */
+  const showPlaceholder = image => {
     image.hidden = true;
-    const parent = image.parentElement;
-    if (!parent) return;
-
-    parent.classList.add("ph");
-    if (!parent.dataset.l) {
-      parent.dataset.l = image.alt || "Image unavailable";
-    }
+    image.parentElement.classList.add("ph");
+    image.parentElement.dataset.l ||= image.alt || "Image unavailable";
   };
-
-  $$("img").forEach(image => {
-    image.addEventListener("error", () => handleImageError(image));
-
-    if (image.complete && image.naturalWidth === 0 && image.getAttribute("src")) {
-      handleImageError(image);
-    }
+  $$("img[src]:not([src=''])").forEach(image => {
+    on(image, "error", () => showPlaceholder(image));
+    if (image.complete && !image.naturalWidth) showPlaceholder(image);
   });
 
-  // Gallery lightbox
+  /* Gallery viewer */
   const lightbox = $("lb");
-  const lightboxImage = $("lbi");
-  const lightboxCaption = $("lbc");
-  const closeLightboxButton = $("lbx");
-
   const closeLightbox = () => {
-    if (!lightbox) return;
     lightbox.classList.remove("open");
     document.body.style.overflow = "";
   };
-
-  $$(".gi").forEach(button => {
-    button.addEventListener("click", () => {
-      const image = button.querySelector("img");
-      if (!image || image.hidden || !lightbox) return;
-
-      lightboxImage.src = image.src;
-      lightboxImage.alt = image.alt;
-      lightboxCaption.textContent = button.dataset.c || image.alt;
-      lightbox.classList.add("open");
-      document.body.style.overflow = "hidden";
-
-      if (closeLightboxButton) closeLightboxButton.focus();
-    });
+  $$(".gi").forEach(button => on(button, "click", () => {
+    const image = button.querySelector("img");
+    if (image.hidden) return;
+    $("lbi").src = image.src;
+    $("lbi").alt = image.alt;
+    $("lbc").textContent = button.dataset.c || image.alt;
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+    $("lbx").focus();
+  }));
+  on($("lbx"), "click", closeLightbox);
+  on(lightbox, "click", e => e.target === lightbox && closeLightbox());
+  on(document, "keydown", e => {
+    if (e.key !== "Escape") return;
+    setMenu(false);
+    closeLightbox();
   });
 
-  if (closeLightboxButton) {
-    closeLightboxButton.addEventListener("click", closeLightbox);
-  }
+  /* Quick WhatsApp buttons */
+  $$("[data-wa]").forEach(button => on(button, "click", e => {
+    e.preventDefault();
+    openWhatsApp([button.dataset.wa]);
+  }));
 
-  if (lightbox) {
-    lightbox.addEventListener("click", event => {
-      if (event.target === lightbox) closeLightbox();
-    });
-  }
+  /* Booking */
+  const roomSelect = $("rt"), roomCount = $("nr"), checkIn = $("ci"), checkOut = $("co");
+  const rooms = $$(".room").map(room => ({ ...room.dataset }));
 
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeLightbox();
-  });
+  roomSelect.add(new Option("Choose your room", ""));
+  rooms.forEach(r => roomSelect.add(new Option(`${r.name} (₦${r.price}/night)`, r.id)));
 
-  // Restaurant menu button
-  $$("[data-wa]").forEach(button => {
-    button.addEventListener("click", event => {
-      event.preventDefault();
-      openWhatsApp(button.dataset.wa);
-    });
-  });
+  const now = new Date();
+  const today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  checkIn.min = checkOut.min = today;
 
-  // Populate room selector from the room cards
-  const roomSelect = $("rt");
+  const totalText = () => {
+    const room = rooms.find(r => r.id === roomSelect.value);
+    if (!room) return "Choose a room to see the price.";
 
-  if (roomSelect) {
-    $$(".room").forEach(room => {
-      const option = document.createElement("option");
-      option.value = room.dataset.id;
-      option.textContent =
-        `${room.dataset.name} (₦${room.dataset.price}/night)`;
-      roomSelect.appendChild(option);
-    });
+    const count = Number(roomCount.value);
+    const nights = Math.round((new Date(checkOut.value) - new Date(checkIn.value)) / 86400000);
+    const amount = Number(room.price.replace(/,/g, "")) * count * (nights > 0 ? nights : 1);
+    const price = `₦${amount.toLocaleString("en-NG")}`;
+    const roomText = `${count} room${count > 1 ? "s" : ""}`;
 
-    // Select the room when a room-card booking link is clicked
-    $$("[data-pick]").forEach(button => {
-      button.addEventListener("click", () => {
-        roomSelect.value = button.dataset.pick;
-      });
-    });
-  }
-
-  // Set minimum booking dates to today
-  const checkIn = $("ci");
-  const checkOut = $("co");
-
-  const formatDate = date => {
-    const yearValue = date.getFullYear();
-    const monthValue = String(date.getMonth() + 1).padStart(2, "0");
-    const dayValue = String(date.getDate()).padStart(2, "0");
-    return `${yearValue}-${monthValue}-${dayValue}`;
+    return nights > 0
+      ? `Total: ${price} (${roomText} x ${nights} night${nights > 1 ? "s" : ""})`
+      : `${price} per night for ${roomText}. Choose your dates to see the total.`;
   };
+  const showTotal = () => { $("total").textContent = totalText(); };
 
-  const today = formatDate(new Date());
+  on(checkIn, "change", () => {
+    checkOut.min = checkIn.value || today;
+    if (checkOut.value && checkOut.value <= checkIn.value) checkOut.value = "";
+  });
+  [roomSelect, roomCount, checkIn, checkOut].forEach(field => on(field, "change", showTotal));
+  $$("[data-pick]").forEach(button => on(button, "click", () => {
+    roomSelect.value = button.dataset.pick;
+    showTotal();
+  }));
+  showTotal();
 
-  if (checkIn && checkOut) {
-    checkIn.min = today;
+  on($("bf"), "submit", e => {
+    e.preventDefault();
+    const note = $("bn");
+
+    if (checkOut.value <= checkIn.value) {
+      note.textContent = "Check-out must be after the check-in date.";
+      note.style.color = "#f0a18d";
+      checkOut.focus();
+      return;
+    }
+
+    openWhatsApp([
+      "Hello J Venue, I would like to make a booking.",
+      "",
+      `Name: ${$("nm").value}`,
+      `Phone: ${$("ph").value}`,
+      `Email: ${$("em").value}`,
+      `Room: ${roomSelect.selectedOptions[0].text}`,
+      `Number of rooms: ${roomCount.value}`,
+      `Guests: ${$("gu").value}`,
+      `Check-in: ${checkIn.value}`,
+      `Check-out: ${checkOut.value}`,
+      totalText()
+    ]);
+
+    note.style.color = "";
+    note.textContent = "Opening WhatsApp with your booking request...";
+    e.target.reset();
     checkOut.min = today;
+    showTotal();
+  });
 
-    checkIn.addEventListener("change", () => {
-      checkOut.min = checkIn.value || today;
-
-      if (checkOut.value && checkOut.value <= checkIn.value) {
-        checkOut.value = "";
-      }
-    });
-  }
-
-  // Booking form -> WhatsApp
-  const bookingForm = $("bf");
-  const bookingNote = $("bn");
-
-  if (bookingForm) {
-    bookingForm.addEventListener("submit", event => {
-      event.preventDefault();
-
-      if (checkIn && checkOut && checkOut.value <= checkIn.value) {
-        bookingNote.textContent = "Check-out must be after the check-in date.";
-        bookingNote.style.color = "#f0a18d";
-        checkOut.focus();
-        return;
-      }
-
-      const selectedRoom = roomSelect
-        ? roomSelect.options[roomSelect.selectedIndex].text
-        : "Not selected";
-
-      const message = [
-        "Hello J Venue, I would like to make a booking.",
-        "",
-        `Name: ${$("nm").value}`,
-        `Phone: ${$("ph").value}`,
-        `Email: ${$("em").value}`,
-        `Room: ${selectedRoom}`,
-        `Guests: ${$("gu").value}`,
-        `Check-in: ${checkIn.value}`,
-        `Check-out: ${checkOut.value}`
-      ].join("\n");
-
-      openWhatsApp(message);
-
-      if (bookingNote) {
-        bookingNote.style.color = "";
-        bookingNote.textContent = "Opening WhatsApp with your booking request...";
-      }
-
-      bookingForm.reset();
-      checkIn.min = today;
-      checkOut.min = today;
-    });
-  }
-
-  // Contact form -> WhatsApp
-  const contactForm = $("cf");
-  const contactNote = $("cn2");
-
-  if (contactForm) {
-    contactForm.addEventListener("submit", event => {
-      event.preventDefault();
-
-      const message = [
-        "Hello J Venue,",
-        "",
-        `Name: ${$("cn").value}`,
-        `Email: ${$("ce").value}`,
-        "",
-        $("cm").value
-      ].join("\n");
-
-      openWhatsApp(message);
-
-      if (contactNote) {
-        contactNote.textContent = "Opening WhatsApp with your message...";
-      }
-
-      contactForm.reset();
-    });
-  }
+  /* Contact form */
+  on($("cf"), "submit", e => {
+    e.preventDefault();
+    openWhatsApp(["Hello J Venue,", "", `Name: ${$("cn").value}`, `Email: ${$("ce").value}`, "", $("cm").value]);
+    $("cn2").textContent = "Opening WhatsApp with your message...";
+    e.target.reset();
+  });
 })();
