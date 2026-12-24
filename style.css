@@ -1,12 +1,13 @@
-
 :root {
-  --deep: #102d2b;
-  --deep2: #193a36;
+  html.xmas {
+  --deep: #12402d;
+  --deep2: #1b573c;
+  --copper: #a96d3e;
   --ivory: #fbf8f1;
   --sand: #f1ede3;
   --gold: #d2a85d;
   --gold2: #f0d9a6;
-  --copper: #a96d3e;
+  
   --text: #202b29;
   --muted: #68736e;
   --white: #fff;
@@ -1182,3 +1183,53 @@ footer .soc a {
     transition-duration: .01ms !important;
   }
 }
+/* ===== Christmas theme ===== */
+.xm { display: none !important; }
+html.xmas .xm { display: block !important; }
+html.xmas { --deep: #3d0c14; --deep2: #561320; --copper: #9b1c2e; }
+
+.lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 18px;
+  pointer-events: none;
+  border-top: 1px solid #1f5c3d;
+  background:
+    radial-gradient(ellipse 5px 7px at 16px 9px, #ff4d4d 98%, transparent),
+    radial-gradient(ellipse 5px 7px at 48px 11px, #ffd36b 98%, transparent),
+    radial-gradient(ellipse 5px 7px at 80px 9px, #4fd18b 98%, transparent),
+    radial-gradient(ellipse 5px 7px at 112px 11px, #6bb8ff 98%, transparent);
+  background-size: 128px 18px;
+  animation: twinkle 1.6s ease-in-out infinite alternate;
+}
+@keyframes twinkle { to { filter: brightness(.55); } }
+
+.hero-xmas {
+  color: var(--gold2);
+  font: 600 clamp(1.15rem, 3vw, 1.7rem)/1.4 var(--fd);
+  margin-bottom: 14px;
+}
+
+#christmas { background: #12402d; color: var(--ivory); }
+.xg { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 48px; align-items: center; }
+.xg img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 6px solid var(--gold);
+  border-radius: 180px 180px 8px 8px;
+}
+.xg p { margin: 16px 0 26px; max-width: 50ch; }
+.xg .btn { margin: 0 10px 10px 0; }
+.xg .btn.line { background: transparent; border-color: var(--gold2); color: var(--gold2); }
+
+@media (max-width: 760px) {
+  .xg { grid-template-columns: 1fr; gap: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lights { animation: none; }
+}
+#total { margin: 0 0 18px; font-weight: 700; font-size: 1.1rem; }
