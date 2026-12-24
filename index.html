@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +15,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
 
-  <script>document.documentElement.classList.add("js");</script>
+  <script>document.documentElement.classList.add("js");
+    // Christmas theme: shows from 1 December to 6 January, then switches off by itself
+    (function (d) {
+      if (d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6))
+        document.documentElement.classList.add("xmas");
+    })(new Date());</script>
 </head>
 
 <body>
@@ -39,15 +43,17 @@
         <li><a href="#booking" class="cta">Book a Room</a></li>
       </ul>
     </nav>
+    <div class="lights xm" aria-hidden="true"></div>
   </header>
 
   <main>
     <section class="hero" id="home">
       <div class="hero-media" data-l="J Venue Ikom">
-        <img src="picture/a10.jpg" alt="J Venue Hotel exterior at dusk">
+        <img src="picture/a40.png" alt="J Venue Hotel exterior at dusk">
       </div>
 
       <div class="hero-in">
+        <p class="xm hero-xmas">Merry Christmas and a Happy New Year 🎄</p>
         <p class="hero-kicker">WELCOME TO J VENUE IKOM</p>
 
         <div class="mq" aria-label="J Venue Ikom">
@@ -68,6 +74,18 @@
       <a class="scroll-cue" href="#about" aria-label="Scroll to discover">
         <span></span> Discover J Venue
       </a>
+    </section>
+
+    <section id="christmas" class="xm">
+      <div class="wrap xg">
+        <img src="picture/a2.jpg" alt="Two members of the J Venue team welcoming guests at the entrance">
+        <div>
+          <h2>Spend Christmas at J Venue</h2>
+          <p>Coming home to Ikom for the holidays, or hosting family and friends? Our team is ready to welcome you with a comfortable room and good food.</p>
+          <a href="#booking" class="btn">Book your holiday stay</a>
+          <a href="#" class="btn line" data-wa="Merry Christmas J Venue! I would like to ask about a festive dinner or party booking.">Plan a Christmas party</a>
+        </div>
+      </div>
     </section>
 
     <section id="about">
@@ -99,87 +117,56 @@
       </div>
     </section>
 
-    <section id="rooms" class="alt">
-      <div class="wrap">
-        <div class="head reveal">
-          <span class="eyebrow">REST WELL, STAY YOUR WAY</span>
-          <h2>Rooms &amp; Suites</h2>
-          <p>Four thoughtful room options, each designed around a different kind of comfort.</p>
-        </div>
+<!-- Rooms -->
+<section id="rooms" class="alt">
+<div class="wrap">
+<div class="head reveal">
+  <span class="eyebrow">REST WELL, STAY YOUR WAY</span>
+  <h2>Rooms &amp; Suites</h2>
+  <p>Four thoughtful room options, each designed around a different kind of comfort.</p>
+</div>
+<div class="rg">
+<article class="room reveal" data-id="executive" data-name="Executive Suite" data-price="71,950">
+  <div class="im" data-l="Executive Suite"><img src="picture/a30.jpg" alt="Executive Suite at J Venue"></div>
+  <div class="rb">
+    <div class="rt"><h3>Executive Suite</h3><span class="price">₦71,950<small>/ night</small></span></div>
+    <p>A bright, well-appointed suite for guests who want comfort without excess.</p>
+    <ul class="feat"><li>Queen bed</li><li>Free Wi-Fi</li><li>City view</li></ul>
+    <a href="#booking" class="btn ghost" data-pick="executive">Book this room</a>
+  </div>
+</article>
+<article class="room reveal" data-id="pleasure" data-name="Diamond Pleasure" data-price="55,950">
+  <div class="im" data-l="Diamond Pleasure"><img src="picture/a31.jpg" alt="Diamond Pleasure at J Venue"></div>
+  <div class="rb">
+    <div class="rt"><h3>Diamond Pleasure</h3><span class="price">₦55,950<small>/ night</small></span></div>
+    <p>A spacious room with premium furnishings and thoughtful extras.</p>
+    <ul class="feat"><li>King bed</li><li>Private balcony</li><li>Mini bar</li></ul>
+    <a href="#booking" class="btn ghost" data-pick="pleasure">Book this room</a>
+  </div>
+</article>
+<article class="room reveal" data-id="lifestyle" data-name="Diamond Lifestyle Room" data-price="51,950">
+  <div class="im" data-l="Diamond Lifestyle Room"><img src="picture/a25.jpg" alt="Diamond Lifestyle Room at J Venue"></div>
+  <div class="rb">
+    <div class="rt"><h3>Diamond Lifestyle Room</h3><span class="price">₦51,950<small>/ night</small></span></div>
+    <p>A separate living area and workspace, ideal for travelling professionals.</p>
+    <ul class="feat"><li>Living area</li><li>Work desk</li><li>Rain shower</li></ul>
+    <a href="#booking" class="btn ghost" data-pick="lifestyle">Book this room</a>
+  </div>
+</article>
+<article class="room reveal" data-id="orange" data-name="Orange Premium Room" data-price="26,950">
+  <div class="im" data-l="Orange Premium Room"><img src="picture/a12.jpg" alt="Orange Premium Room at J Venue"></div>
+  <div class="rb">
+    <div class="rt"><h3>Orange Premium Room</h3><span class="price">₦26,950<small>/ night</small></span></div>
+    <p>A comfortable, well-priced room with the essentials for a restful stay.</p>
+    <ul class="feat"><li>Comfortable bed</li><li>Free Wi-Fi</li></ul>
+    <a href="#booking" class="btn ghost" data-pick="orange">Book this room</a>
+  </div>
+</article>
+</div>
+</div>
+</section>
 
-        <div class="rg">
-          <article class="room reveal" data-id="executive" data-name="Executive Suite" data-price="71,950">
-            <div class="im" data-l="Executive Suite">
-              <img src="picture/a30.jpg" alt="Executive Suite at J Venue">
-            </div>
-            <div class="rb">
-              <div class="rt">
-                <h3>Executive Suite</h3>
-                <span class="price">₦71,950<small>/ night</small></span>
-              </div>
-              <p>A bright, well-appointed suite for guests who want comfort without excess.</p>
-              <ul class="feat">
-                <li>Queen bed</li><li>Free Wi-Fi</li><li>City view</li>
-              </ul>
-              <a href="#booking" class="btn ghost" data-pick="executive">Book this room</a>
-            </div>
-          </article>
-
-          <article class="room reveal" data-id="pleasure" data-name="Diamond Pleasure" data-price="55,950">
-            <div class="im" data-l="Diamond Pleasure">
-              <img src="picture/a31.jpg" alt="Diamond Pleasure room at J Venue">
-            </div>
-            <div class="rb">
-              <div class="rt">
-                <h3>Diamond Pleasure</h3>
-                <span class="price">₦55,950<small>/ night</small></span>
-              </div>
-              <p>A spacious room with premium furnishings and thoughtful extras.</p>
-              <ul class="feat">
-                <li>King bed</li><li>Private balcony</li><li>Mini bar</li>
-              </ul>
-              <a href="#booking" class="btn ghost" data-pick="pleasure">Book this room</a>
-            </div>
-          </article>
-
-          <article class="room reveal" data-id="lifestyle" data-name="Diamond Lifestyle Room" data-price="51,950">
-            <div class="im" data-l="Diamond Lifestyle Room">
-              <img src="picture/a25.jpg" alt="Diamond Lifestyle Room at J Venue">
-            </div>
-            <div class="rb">
-              <div class="rt">
-                <h3>Diamond Lifestyle Room</h3>
-                <span class="price">₦51,950<small>/ night</small></span>
-              </div>
-              <p>A separate living area and workspace, ideal for travelling professionals.</p>
-              <ul class="feat">
-                <li>Living area</li><li>Work desk</li><li>Rain shower</li>
-              </ul>
-              <a href="#booking" class="btn ghost" data-pick="lifestyle">Book this room</a>
-            </div>
-          </article>
-
-          <article class="room reveal" data-id="orange" data-name="Orange Premium Room" data-price="26,950">
-            <div class="im" data-l="Orange Premium Room">
-              <img src="picture/a12.jpg" alt="Orange Premium Room at J Venue">
-            </div>
-            <div class="rb">
-              <div class="rt">
-                <h3>Orange Premium Room</h3>
-                <span class="price">₦26,950<small>/ night</small></span>
-              </div>
-              <p>A comfortable, well-priced room with the essentials for a restful stay.</p>
-              <ul class="feat">
-                <li>Comfortable bed</li><li>Free Wi-Fi</li>
-              </ul>
-              <a href="#booking" class="btn ghost" data-pick="orange">Book this room</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="facilities" class="dark">
+<section id="facilities" class="dark">
       <div class="wrap">
         <div class="head reveal">
           <span class="eyebrow">THOUGHTFUL EXTRAS</span>
@@ -220,44 +207,44 @@
       </div>
     </section>
 
-    <section id="gallery" class="alt">
-      <div class="wrap">
-        <div class="head reveal">
-          <span class="eyebrow">A CLOSER LOOK</span>
-          <h2>Explore J Venue</h2>
-          <p>Discover the spaces and people that make up your stay.</p>
-        </div>
+<!-- Gallery -->
+<section id="gallery" class="alt">
+<div class="wrap">
+<div class="head reveal">
+  <span class="eyebrow">A CLOSER LOOK</span>
+  <h2>Explore J Venue</h2>
+  <p>Discover the spaces and people that make up your stay.</p>
+</div>
+<div class="gg">
+<button class="gi reveal" type="button" data-c="Hotel Exterior">
+  <img src="picture/a39%20(3).jpg" alt="J Venue hotel exterior">
+</button>
+<button class="gi reveal" type="button" data-c="Reception">
+  <img src="picture/a8.jpg" alt="J Venue reception area">
+</button>
+<button class="gi reveal" type="button" data-c="Guest Room">
+  <img src="picture/a37.jpg" alt="J Venue guest room">
+</button>
+<button class="gi reveal" type="button" data-c="Suite">
+  <img src="picture/a30.jpg" alt="J Venue suite">
+</button>
+<button class="gi reveal" type="button" data-c="Restaurant">
+  <img src="picture/a29.jpg" alt="J Venue restaurant">
+</button>
+<button class="gi reveal" type="button" data-c="Mini-bar">
+  <img src="picture/a35.jpg" alt="J Venue mini-bar">
+</button>
+<button class="gi reveal" type="button" data-c="Our Hospitality Team">
+  <img src="picture/a2.jpg" alt="Two members of the J Venue hospitality team">
+</button>
+<button class="gi reveal" type="button" data-c="Hotel Surroundings">
+  <img src="picture/a38.jpg" alt="J Venue surroundings">
+</button>
+</div>
+</div>
+</section>
 
-        <div class="gg">
-          <button class="gi reveal" type="button" data-c="Hotel Exterior">
-            <img src="picture/a39%20(3).jpg" alt="J Venue hotel exterior">
-          </button>
-          <button class="gi reveal" type="button" data-c="Reception">
-            <img src="picture/a8.jpg" alt="J Venue reception area">
-          </button>
-          <button class="gi reveal" type="button" data-c="Guest Room">
-            <img src="picture/a37.jpg" alt="J Venue guest room">
-          </button>
-          <button class="gi reveal" type="button" data-c="Suite">
-            <img src="picture/a30.jpg" alt="J Venue suite">
-          </button>
-          <button class="gi reveal" type="button" data-c="Restaurant">
-            <img src="picture/a29.jpg" alt="J Venue restaurant">
-          </button>
-          <button class="gi reveal" type="button" data-c="Mini-bar">
-            <img src="picture/a35.jpg" alt="J Venue mini-bar">
-          </button>
-          <button class="gi reveal" type="button" data-c="Our Hospitality Team">
-            <img src="picture/staff.jpg" alt="Two members of the J Venue hospitality team">
-          </button>
-          <button class="gi reveal" type="button" data-c="Hotel Surroundings">
-            <img src="picture/a38.jpg" alt="J Venue surroundings">
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <div id="lb" role="dialog" aria-modal="true" aria-label="Gallery image">
+<div id="lb" role="dialog" aria-modal="true" aria-label="Gallery image">
       <button id="lbx" type="button" aria-label="Close image">&times;</button>
       <img src="" alt="" id="lbi">
       <p id="lbc"></p>
@@ -314,6 +301,13 @@
             <label for="em">Email address</label>
             <input type="email" id="em" autocomplete="email" placeholder="you@example.com" required>
           </div>
+
+          <div class="fgp">
+            <label for="nr">Number of rooms</label>
+            <select id="nr"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+          </div>
+
+          <p id="total" role="status" aria-live="polite"></p>
 
           <button class="btn block" type="submit">Continue on WhatsApp</button>
           <p class="note" id="bn" role="status" aria-live="polite"></p>
@@ -436,4 +430,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-```
